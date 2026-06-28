@@ -1,0 +1,569 @@
+// ============================================================
+// HEALTHCARE DASHBOARD - DAX MEASURES REFERENCE
+// Patient Health Monitoring Dashboard
+// ============================================================
+// Copy each measure into Power BI Desktop via:
+//   Modeling > New Measure (paste the DAX expression)
+// ============================================================
+
+
+// ============================================================
+// TABLE: Date Table (create this first via New Table)
+// ============================================================
+/*
+Date Table =
+ADDCOLUMNS(
+    CALENDAR(DATE(2025,1,1), DATE(2025,12,31)),
+    "Year", YEAR([Date]),
+    "Month Number", MONTH([Date]),
+    "Month Name", FORMAT([Date], "MMMM"),
+    "Month Short", FORMAT([Date], "MMM"),
+    "Quarter", "Q" & FORMAT([Date], "Q"),
+    "Week Number", WEEKNUM([Date]),
+    "Day Name", FORMAT([Date], "dddd"),
+    "Day Short", FORMAT([Date], "ddd"),
+    "Is Weekend", IF(WEEKDAY([Date],2) >= 6, "Weekend", "Weekday"),
+    "Year-Month", FORMAT([Date], "YYYY-MM")
+)
+*/
+
+
+// ============================================================
+// SECTION 1: VITAL SIGNS MEASURES
+// ============================================================
+
+// --- Blood Pressure ---
+Latest Systolic BP =
+VAR LastDate = CALCULATE(MAX(vitals[date]), ALL(vitals))
+RETURN
+    CALCULATE(AVERAGE(vitals[systolic_bp]), vitals[date] = LastDate)
+
+Latest Diastolic BP =
+VAR LastDate = CALCULATE(MAX(vitals[date]), ALL(vitals))
+RETURN
+    CALCULATE(AVERAGE(vitals[diastolic_bp]), vitals[date] = LastDate)
+
+Avg Systolic BP = AVERAGE(vitals[systolic_bp])
+
+Avg Diastolic BP = AVERAGE(vitals[diastolic_bp])
+
+Systolic BP Status =
+VAR AvgSys = [Avg Systolic BP]
+RETURN
+    SWITCH(
+        TRUE(),
+        AvgSys < 90,  "LOW",
+        AvgSys <= 120, "NORMAL",
+        AvgSys <= 130, "ELEVATED",
+        AvgSys <= 140, "HIGH STAGE 1",
+        "HIGH STAGE 2"
+    )
+
+BP Status Color =
+VAR Status = [Systolic BP Status]
+RETURN
+    SWITCH(
+        Status,
+        "NORMAL",       "#2ECC71",
+        "ELEVATED",     "#F39C12",
+        "HIGH STAGE 1", "#E74C3C",
+        "HIGH STAGE 2", "#C0392B",
+        "#3498DB"
+    )
+
+Systolic BP 7-Day Avg =
+CALCULATE(
+    AVERAGE(vitals[systolic_bp]),
+    DATESINPERIOD('Date Table'[Date], LASTDATE('Date Table'[Date]), -7, DAY)
+)
+
+Systolic BP 30-Day Avg =
+CALCULATE(
+    AVERAGE(vitals[systolic_bp]),
+    DATESINPERIOD('Date Table'[Date], LASTDATE('Date Table'[Date]), -30, DAY)
+)
+
+BP Readings Above Target =
+CALCULATE(
+    COUNTROWS(vitals),
+    vitals[systolic_bp] > 120
+)
+
+BP Readings In Range =
+CALCULATE(
+    COUNTROWS(vitals),
+    vitals[systolic_bp] >= 90,
+    vitals[systolic_bp] <= 120
+)
+
+// --- Heart Rate ---
+Latest Heart Rate =
+VAR LastDate = CALCULATE(MAX(vitals[date]), ALL(vitals))
+RETURN
+    CALCULATE(AVERAGE(vitals[heart_rate]), vitals[date] = LastDate)
+
+Avg Heart Rate = AVERAGE(vitals[heart_rate])
+
+Heart Rate Status =
+VAR HR = [Avg Heart Rate]
+RETURN
+    SWITCH(
+        TRUE(),
+        HR < 60,  "LOW (Bradycardia)",
+        HR <= 100, "NORMAL",
+        "HIGH (Tachycardia)"
+    )
+
+// --- SpO2 ---
+Latest SpO2 =
+VAR LastDate = CALCULATE(MAX(vitals[date]), ALL(vitals))
+RETURN
+    CALCULATE(AVERAGE(vitals[spo2_percent]), vitals[date] = LastDate)
+
+Avg SpO2 = AVERAGE(vitals[spo2_percent])
+
+SpO2 Status =
+VAR O2 = [Avg SpO2]
+RETURN
+    SWITCH(
+        TRUE(),
+        O2 >= 95, "NORMAL",
+        O2 >= 90, "LOW",
+        "CRITICALLY LOW"
+    )
+
+// --- Body Temperature ---
+Latest Temperature =
+VAR LastDate = CALCULATE(MAX(vitals[date]), ALL(vitals))
+RETURN
+    CALCULATE(AVERAGE(vitals[body_temperature_f]), vitals[date] = LastDate)
+
+Avg Temperature = AVERAGE(vitals[body_temperature_f])
+
+Temp Status =
+VAR Temp = [Avg Temperature]
+RETURN
+    SWITCH(
+        TRUE(),
+        Temp < 97.8, "LOW",
+        Temp <= 99.1, "NORMAL",
+        Temp <= 100.4, "MILD FEVER",
+        "FEVER"
+    )
+
+// --- Total Vital Readings ---
+Total Vital Readings = COUNTROWS(vitals)
+
+Days Monitored =
+DATEDIFF(MIN(vitals[date]), MAX(vitals[date]), DAY) + 1
+
+
+// ============================================================
+// SECTION 2: BLOOD GLUCOSE MEASURES
+// ============================================================
+
+Latest Fasting Glucose =
+VAR LastFastingDate =
+    CALCULATE(
+        MAX(blood_glucose[date]),
+        blood_glucose[reading_type] = "Fasting",
+        ALL(blood_glucose)
+    )
+RETURN
+    CALCULATE(
+        AVERAGE(blood_glucose[glucose_mg_dl]),
+        blood_glucose[reading_type] = "Fasting",
+        blood_glucose[date] = LastFastingDate
+    )
+
+Avg Fasting Glucose =
+CALCULATE(
+    AVERAGE(blood_glucose[glucose_mg_dl]),
+    blood_glucose[reading_type] = "Fasting"
+)
+
+Avg Post-Meal Glucose =
+CALCULATE(
+    AVERAGE(blood_glucose[glucose_mg_dl]),
+    blood_glucose[reading_type] = "Post-meal"
+)
+
+Fasting Glucose Status =
+VAR Glucose = [Avg Fasting Glucose]
+RETURN
+    SWITCH(
+        TRUE(),
+        Glucose < 70,  "LOW (Hypoglycemia)",
+        Glucose <= 99, "NORMAL",
+        Glucose <= 125, "PREDIABETES",
+        "HIGH (Diabetes)"
+    )
+
+Post-Meal Glucose Status =
+VAR Glucose = [Avg Post-Meal Glucose]
+RETURN
+    SWITCH(
+        TRUE(),
+        Glucose < 70,   "LOW",
+        Glucose <= 139, "NORMAL",
+        Glucose <= 199, "ELEVATED",
+        "HIGH"
+    )
+
+Glucose In Range % =
+VAR TotalFasting = CALCULATE(COUNTROWS(blood_glucose), blood_glucose[reading_type] = "Fasting")
+VAR InRange = CALCULATE(
+    COUNTROWS(blood_glucose),
+    blood_glucose[reading_type] = "Fasting",
+    blood_glucose[glucose_mg_dl] >= 70,
+    blood_glucose[glucose_mg_dl] <= 99
+)
+RETURN
+    IF(TotalFasting > 0, DIVIDE(InRange, TotalFasting) * 100, 0)
+
+Fasting Glucose 7-Day Avg =
+CALCULATE(
+    AVERAGE(blood_glucose[glucose_mg_dl]),
+    blood_glucose[reading_type] = "Fasting",
+    DATESINPERIOD('Date Table'[Date], LASTDATE('Date Table'[Date]), -7, DAY)
+)
+
+Estimated HbA1c =
+// Formula: (28.7 x HbA1c) - 46.7 = eAG; reversed: HbA1c = (eAG + 46.7) / 28.7
+VAR eAG = ([Avg Fasting Glucose] + [Avg Post-Meal Glucose]) / 2
+RETURN
+    ROUND((eAG + 46.7) / 28.7, 1)
+
+
+// ============================================================
+// SECTION 3: BODY METRICS MEASURES
+// ============================================================
+
+Latest Weight =
+VAR LastDate = CALCULATE(MAX(body_metrics[date]), ALL(body_metrics))
+RETURN
+    CALCULATE(AVERAGE(body_metrics[weight_lbs]), body_metrics[date] = LastDate)
+
+Latest BMI =
+VAR LastDate = CALCULATE(MAX(body_metrics[date]), ALL(body_metrics))
+RETURN
+    CALCULATE(AVERAGE(body_metrics[bmi]), body_metrics[date] = LastDate)
+
+Latest Body Fat % =
+VAR LastDate = CALCULATE(MAX(body_metrics[date]), ALL(body_metrics))
+RETURN
+    CALCULATE(AVERAGE(body_metrics[body_fat_percent]), body_metrics[date] = LastDate)
+
+Weight Change Since Start =
+VAR StartWeight = CALCULATE(
+    AVERAGE(body_metrics[weight_lbs]),
+    body_metrics[date] = MIN(body_metrics[date])
+)
+VAR CurrentWeight = [Latest Weight]
+RETURN
+    CurrentWeight - StartWeight
+
+Weight Change % =
+VAR StartWeight = CALCULATE(
+    AVERAGE(body_metrics[weight_lbs]),
+    body_metrics[date] = MIN(body_metrics[date])
+)
+RETURN
+    DIVIDE([Weight Change Since Start], StartWeight) * 100
+
+BMI Status =
+VAR BMI = [Latest BMI]
+RETURN
+    SWITCH(
+        TRUE(),
+        BMI < 18.5, "UNDERWEIGHT",
+        BMI < 25.0, "NORMAL",
+        BMI < 30.0, "OVERWEIGHT",
+        "OBESE"
+    )
+
+BMI Status Color =
+VAR Status = [BMI Status]
+RETURN
+    SWITCH(
+        Status,
+        "NORMAL",      "#2ECC71",
+        "OVERWEIGHT",  "#F39C12",
+        "OBESE",       "#E74C3C",
+        "#3498DB"
+    )
+
+Body Fat Status =
+VAR BF = [Latest Body Fat %]
+RETURN
+    SWITCH(
+        TRUE(),
+        BF < 10, "LOW",
+        BF < 20, "NORMAL (Fitness)",
+        BF < 25, "ACCEPTABLE",
+        BF < 30, "OVERWEIGHT",
+        "OBESE"
+    )
+
+Waist Hip Ratio Latest =
+VAR LastDate = CALCULATE(MAX(body_metrics[date]), ALL(body_metrics))
+RETURN
+    CALCULATE(AVERAGE(body_metrics[waist_hip_ratio]), body_metrics[date] = LastDate)
+
+
+// ============================================================
+// SECTION 4: CHOLESTEROL MEASURES
+// ============================================================
+
+Latest Total Cholesterol =
+VAR LastDate = CALCULATE(MAX(cholesterol_labs[date]), ALL(cholesterol_labs))
+RETURN
+    CALCULATE(AVERAGE(cholesterol_labs[total_cholesterol]), cholesterol_labs[date] = LastDate)
+
+Latest LDL =
+VAR LastDate = CALCULATE(MAX(cholesterol_labs[date]), ALL(cholesterol_labs))
+RETURN
+    CALCULATE(AVERAGE(cholesterol_labs[ldl_cholesterol]), cholesterol_labs[date] = LastDate)
+
+Latest HDL =
+VAR LastDate = CALCULATE(MAX(cholesterol_labs[date]), ALL(cholesterol_labs))
+RETURN
+    CALCULATE(AVERAGE(cholesterol_labs[hdl_cholesterol]), cholesterol_labs[date] = LastDate)
+
+Latest Triglycerides =
+VAR LastDate = CALCULATE(MAX(cholesterol_labs[date]), ALL(cholesterol_labs))
+RETURN
+    CALCULATE(AVERAGE(cholesterol_labs[triglycerides]), cholesterol_labs[date] = LastDate)
+
+Total Cholesterol Status =
+VAR TC = [Latest Total Cholesterol]
+RETURN
+    SWITCH(
+        TRUE(),
+        TC < 200, "DESIRABLE",
+        TC < 240, "BORDERLINE HIGH",
+        "HIGH"
+    )
+
+LDL Status =
+VAR LDL = [Latest LDL]
+RETURN
+    SWITCH(
+        TRUE(),
+        LDL < 100, "OPTIMAL",
+        LDL < 130, "NEAR OPTIMAL",
+        LDL < 160, "BORDERLINE HIGH",
+        LDL < 190, "HIGH",
+        "VERY HIGH"
+    )
+
+HDL Status =
+VAR HDL = [Latest HDL]
+RETURN
+    SWITCH(
+        TRUE(),
+        HDL < 40, "LOW (Risk)",
+        HDL < 60, "NORMAL",
+        "PROTECTIVE"
+    )
+
+Triglycerides Status =
+VAR TG = [Latest Triglycerides]
+RETURN
+    SWITCH(
+        TRUE(),
+        TG < 150, "NORMAL",
+        TG < 200, "BORDERLINE HIGH",
+        TG < 500, "HIGH",
+        "VERY HIGH"
+    )
+
+Cholesterol Trend =
+VAR Latest = [Latest Total Cholesterol]
+VAR Previous = CALCULATE(
+    AVERAGE(cholesterol_labs[total_cholesterol]),
+    cholesterol_labs[date] = CALCULATE(
+        MAXX(
+            FILTER(cholesterol_labs, cholesterol_labs[date] < MAX(cholesterol_labs[date])),
+            cholesterol_labs[date]
+        )
+    )
+)
+RETURN
+    Latest - Previous
+
+
+// ============================================================
+// SECTION 5: ACTIVITY & SLEEP MEASURES
+// ============================================================
+
+Avg Daily Steps = AVERAGE(activity_sleep[steps])
+
+Latest Steps =
+VAR LastDate = CALCULATE(MAX(activity_sleep[date]), ALL(activity_sleep))
+RETURN
+    CALCULATE(AVERAGE(activity_sleep[steps]), activity_sleep[date] = LastDate)
+
+Steps Goal Achievement % =
+DIVIDE([Avg Daily Steps], 8000) * 100
+
+Steps Above 8000 Days =
+CALCULATE(
+    COUNTROWS(activity_sleep),
+    activity_sleep[steps] >= 8000
+)
+
+Avg Sleep Duration = AVERAGE(activity_sleep[sleep_duration_hours])
+
+Avg Sleep Quality Score = AVERAGE(activity_sleep[sleep_quality_score])
+
+Latest Sleep Duration =
+VAR LastDate = CALCULATE(MAX(activity_sleep[date]), ALL(activity_sleep))
+RETURN
+    CALCULATE(AVERAGE(activity_sleep[sleep_duration_hours]), activity_sleep[date] = LastDate)
+
+Sleep Quality Status =
+VAR Score = [Avg Sleep Quality Score]
+RETURN
+    SWITCH(
+        TRUE(),
+        Score >= 80, "EXCELLENT",
+        Score >= 70, "GOOD",
+        Score >= 60, "FAIR",
+        "POOR"
+    )
+
+Avg Active Minutes = AVERAGE(activity_sleep[active_minutes])
+
+Days Meeting Activity Goal =
+CALCULATE(
+    COUNTROWS(activity_sleep),
+    activity_sleep[active_minutes] >= 30
+)
+
+Activity Goal % =
+DIVIDE([Days Meeting Activity Goal], COUNTROWS(activity_sleep)) * 100
+
+Avg Calories Burned = AVERAGE(activity_sleep[calories_burned])
+
+Avg Resting Heart Rate = AVERAGE(activity_sleep[resting_heart_rate])
+
+Sleep Duration Status =
+VAR Sleep = [Avg Sleep Duration]
+RETURN
+    SWITCH(
+        TRUE(),
+        Sleep < 6,   "TOO SHORT",
+        Sleep < 7,   "BELOW RECOMMENDED",
+        Sleep <= 9,  "OPTIMAL",
+        "TOO LONG"
+    )
+
+7-Day Avg Steps =
+CALCULATE(
+    AVERAGE(activity_sleep[steps]),
+    DATESINPERIOD('Date Table'[Date], LASTDATE('Date Table'[Date]), -7, DAY)
+)
+
+30-Day Avg Steps =
+CALCULATE(
+    AVERAGE(activity_sleep[steps]),
+    DATESINPERIOD('Date Table'[Date], LASTDATE('Date Table'[Date]), -30, DAY)
+)
+
+
+// ============================================================
+// SECTION 6: MEDICATION ADHERENCE MEASURES
+// ============================================================
+
+Total Scheduled Doses = COUNTROWS(medications)
+
+Doses Taken =
+CALCULATE(
+    COUNTROWS(medications),
+    medications[taken] = "Yes"
+)
+
+Medication Adherence % =
+DIVIDE([Doses Taken], [Total Scheduled Doses]) * 100
+
+Missed Doses =
+CALCULATE(
+    COUNTROWS(medications),
+    medications[taken] = "No"
+)
+
+Adherence Status =
+VAR Pct = [Medication Adherence %]
+RETURN
+    SWITCH(
+        TRUE(),
+        Pct >= 95, "EXCELLENT",
+        Pct >= 85, "GOOD",
+        Pct >= 75, "FAIR",
+        "NEEDS IMPROVEMENT"
+    )
+
+Refills Needed =
+CALCULATE(
+    COUNTROWS(medications),
+    medications[refill_needed] = "Yes"
+)
+
+Lisinopril Adherence % =
+VAR Total = CALCULATE(COUNTROWS(medications), medications[medication_name] = "Lisinopril")
+VAR Taken = CALCULATE(COUNTROWS(medications), medications[medication_name] = "Lisinopril", medications[taken] = "Yes")
+RETURN DIVIDE(Taken, Total) * 100
+
+Atorvastatin Adherence % =
+VAR Total = CALCULATE(COUNTROWS(medications), medications[medication_name] = "Atorvastatin")
+VAR Taken = CALCULATE(COUNTROWS(medications), medications[medication_name] = "Atorvastatin", medications[taken] = "Yes")
+RETURN DIVIDE(Taken, Total) * 100
+
+Metformin Adherence % =
+VAR Total = CALCULATE(COUNTROWS(medications), medications[medication_name] = "Metformin")
+VAR Taken = CALCULATE(COUNTROWS(medications), medications[medication_name] = "Metformin", medications[taken] = "Yes")
+RETURN DIVIDE(Taken, Total) * 100
+
+
+// ============================================================
+// SECTION 7: OVERALL HEALTH SCORE (COMPOSITE)
+// ============================================================
+
+BP Health Score =
+VAR SysAvg = [Avg Systolic BP]
+VAR DiaAvg = [Avg Diastolic BP]
+VAR SysScore = IF(SysAvg <= 120, 25, IF(SysAvg <= 130, 20, IF(SysAvg <= 140, 15, 5)))
+VAR DiaScore = IF(DiaAvg <= 80, 25, IF(DiaAvg <= 90, 20, IF(DiaAvg <= 100, 15, 5)))
+RETURN (SysScore + DiaScore) / 2
+
+Glucose Health Score =
+VAR FastingAvg = [Avg Fasting Glucose]
+RETURN
+    IF(FastingAvg <= 99, 25, IF(FastingAvg <= 125, 20, IF(FastingAvg <= 140, 15, 5)))
+
+Activity Health Score =
+VAR AvgSteps = [Avg Daily Steps]
+VAR AvgSleep = [Avg Sleep Duration]
+VAR StepScore = IF(AvgSteps >= 8000, 25, IF(AvgSteps >= 6000, 20, IF(AvgSteps >= 4000, 15, 5)))
+VAR SleepScore = IF(AvgSleep >= 7 && AvgSleep <= 9, 25, IF(AvgSleep >= 6 && AvgSleep <= 10, 20, 15))
+RETURN (StepScore + SleepScore) / 2
+
+BMI Health Score =
+VAR BMI = [Latest BMI]
+RETURN
+    IF(BMI >= 18.5 && BMI < 25, 25, IF(BMI >= 25 && BMI < 30, 18, 10))
+
+Overall Health Score =
+([BP Health Score] + [Glucose Health Score] + [Activity Health Score] + [BMI Health Score]) / 4 * 4
+
+Health Score Status =
+VAR Score = [Overall Health Score]
+RETURN
+    SWITCH(
+        TRUE(),
+        Score >= 85, "EXCELLENT",
+        Score >= 70, "GOOD",
+        Score >= 55, "FAIR",
+        "NEEDS ATTENTION"
+    )

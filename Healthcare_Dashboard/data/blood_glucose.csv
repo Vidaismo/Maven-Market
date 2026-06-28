@@ -1,0 +1,189 @@
+record_id,patient_id,date,time,glucose_mg_dl,reading_type,meal_context,notes
+1,P001,2025-01-01,07:30,94,Fasting,Pre-breakfast,Normal fasting
+2,P001,2025-01-01,10:00,138,Post-meal,2hr post-breakfast,Within range
+3,P001,2025-01-01,13:30,102,Pre-meal,Pre-lunch,Normal
+4,P001,2025-01-01,15:30,145,Post-meal,2hr post-lunch,Within range
+5,P001,2025-01-01,19:00,98,Pre-meal,Pre-dinner,Normal
+6,P001,2025-01-01,21:00,132,Post-meal,2hr post-dinner,Within range
+7,P001,2025-01-02,07:30,91,Fasting,Pre-breakfast,Normal fasting
+8,P001,2025-01-02,10:00,142,Post-meal,2hr post-breakfast,Within range
+9,P001,2025-01-02,13:30,99,Pre-meal,Pre-lunch,Normal
+10,P001,2025-01-02,15:30,148,Post-meal,2hr post-lunch,Slightly elevated
+11,P001,2025-01-03,07:30,96,Fasting,Pre-breakfast,Normal fasting
+12,P001,2025-01-03,10:00,135,Post-meal,2hr post-breakfast,Within range
+13,P001,2025-01-03,13:30,101,Pre-meal,Pre-lunch,Normal
+14,P001,2025-01-03,15:30,143,Post-meal,2hr post-lunch,Within range
+15,P001,2025-01-04,07:30,89,Fasting,Pre-breakfast,Normal fasting
+16,P001,2025-01-04,10:00,140,Post-meal,2hr post-breakfast,Within range
+17,P001,2025-01-05,07:30,93,Fasting,Pre-breakfast,Normal fasting
+18,P001,2025-01-05,10:00,137,Post-meal,2hr post-breakfast,Within range
+19,P001,2025-01-06,07:30,95,Fasting,Pre-breakfast,Normal fasting
+20,P001,2025-01-06,10:00,141,Post-meal,2hr post-breakfast,Within range
+21,P001,2025-01-07,07:30,90,Fasting,Pre-breakfast,Normal fasting
+22,P001,2025-01-07,10:00,136,Post-meal,2hr post-breakfast,Within range
+23,P001,2025-01-08,07:30,97,Fasting,Pre-breakfast,Normal fasting
+24,P001,2025-01-08,10:00,144,Post-meal,2hr post-breakfast,Within range
+25,P001,2025-01-09,07:30,92,Fasting,Pre-breakfast,Normal fasting
+26,P001,2025-01-09,10:00,139,Post-meal,2hr post-breakfast,Within range
+27,P001,2025-01-10,07:30,94,Fasting,Pre-breakfast,Normal fasting
+28,P001,2025-01-10,10:00,138,Post-meal,2hr post-breakfast,Within range
+29,P001,2025-01-11,07:30,88,Fasting,Pre-breakfast,Normal fasting
+30,P001,2025-01-11,10:00,133,Post-meal,2hr post-breakfast,Within range
+31,P001,2025-01-12,07:30,96,Fasting,Pre-breakfast,Normal fasting
+32,P001,2025-01-12,10:00,141,Post-meal,2hr post-breakfast,Within range
+33,P001,2025-01-13,07:30,91,Fasting,Pre-breakfast,Normal fasting
+34,P001,2025-01-13,10:00,137,Post-meal,2hr post-breakfast,Within range
+35,P001,2025-01-14,07:30,95,Fasting,Pre-breakfast,Normal fasting
+36,P001,2025-01-14,10:00,140,Post-meal,2hr post-breakfast,Within range
+37,P001,2025-01-15,07:30,89,Fasting,Pre-breakfast,Normal fasting
+38,P001,2025-01-15,10:00,134,Post-meal,2hr post-breakfast,Within range
+39,P001,2025-01-16,07:30,98,Fasting,Pre-breakfast,Normal fasting
+40,P001,2025-01-16,10:00,152,Post-meal,2hr post-breakfast,Post exercise meal
+41,P001,2025-01-17,07:30,93,Fasting,Pre-breakfast,Normal fasting
+42,P001,2025-01-17,10:00,139,Post-meal,2hr post-breakfast,Within range
+43,P001,2025-01-18,07:30,90,Fasting,Pre-breakfast,Normal fasting
+44,P001,2025-01-18,10:00,136,Post-meal,2hr post-breakfast,Within range
+45,P001,2025-01-19,07:30,94,Fasting,Pre-breakfast,Normal fasting
+46,P001,2025-01-19,10:00,140,Post-meal,2hr post-breakfast,Within range
+47,P001,2025-01-20,07:30,92,Fasting,Pre-breakfast,Normal fasting
+48,P001,2025-01-20,10:00,137,Post-meal,2hr post-breakfast,Within range
+49,P001,2025-01-21,07:30,96,Fasting,Pre-breakfast,Normal fasting
+50,P001,2025-01-21,10:00,143,Post-meal,2hr post-breakfast,Within range
+51,P001,2025-01-22,07:30,89,Fasting,Pre-breakfast,Normal fasting
+52,P001,2025-01-22,10:00,135,Post-meal,2hr post-breakfast,Within range
+53,P001,2025-01-23,07:30,95,Fasting,Pre-breakfast,Normal fasting
+54,P001,2025-01-23,10:00,141,Post-meal,2hr post-breakfast,Within range
+55,P001,2025-01-24,07:30,91,Fasting,Pre-breakfast,Normal fasting
+56,P001,2025-01-24,10:00,138,Post-meal,2hr post-breakfast,Within range
+57,P001,2025-01-25,07:30,93,Fasting,Pre-breakfast,Normal fasting
+58,P001,2025-01-25,10:00,140,Post-meal,2hr post-breakfast,Within range
+59,P001,2025-01-26,07:30,97,Fasting,Pre-breakfast,Normal fasting
+60,P001,2025-01-26,10:00,145,Post-meal,2hr post-breakfast,Weekend
+61,P001,2025-01-27,07:30,88,Fasting,Pre-breakfast,Normal fasting
+62,P001,2025-01-27,10:00,133,Post-meal,2hr post-breakfast,Weekend
+63,P001,2025-01-28,07:30,94,Fasting,Pre-breakfast,Normal fasting
+64,P001,2025-01-28,10:00,139,Post-meal,2hr post-breakfast,Within range
+65,P001,2025-01-29,07:30,92,Fasting,Pre-breakfast,Normal fasting
+66,P001,2025-01-29,10:00,137,Post-meal,2hr post-breakfast,Within range
+67,P001,2025-01-30,07:30,95,Fasting,Pre-breakfast,Normal fasting
+68,P001,2025-01-30,10:00,142,Post-meal,2hr post-breakfast,Within range
+69,P001,2025-01-31,07:30,90,Fasting,Pre-breakfast,Normal fasting
+70,P001,2025-01-31,10:00,136,Post-meal,2hr post-breakfast,Within range
+71,P001,2025-02-01,07:30,93,Fasting,Pre-breakfast,Normal fasting
+72,P001,2025-02-01,10:00,139,Post-meal,2hr post-breakfast,Within range
+73,P001,2025-02-02,07:30,96,Fasting,Pre-breakfast,Normal fasting
+74,P001,2025-02-02,10:00,143,Post-meal,2hr post-breakfast,Within range
+75,P001,2025-02-03,07:30,89,Fasting,Pre-breakfast,Normal fasting
+76,P001,2025-02-03,10:00,135,Post-meal,2hr post-breakfast,Within range
+77,P001,2025-02-04,07:30,94,Fasting,Pre-breakfast,Normal fasting
+78,P001,2025-02-04,10:00,140,Post-meal,2hr post-breakfast,Within range
+79,P001,2025-02-05,07:30,91,Fasting,Pre-breakfast,Normal fasting
+80,P001,2025-02-05,10:00,137,Post-meal,2hr post-breakfast,Within range
+81,P001,2025-02-06,07:30,95,Fasting,Pre-breakfast,Normal fasting
+82,P001,2025-02-06,10:00,141,Post-meal,2hr post-breakfast,Within range
+83,P001,2025-02-07,07:30,90,Fasting,Pre-breakfast,Normal fasting
+84,P001,2025-02-07,10:00,136,Post-meal,2hr post-breakfast,Within range
+85,P001,2025-02-08,07:30,93,Fasting,Pre-breakfast,Normal fasting
+86,P001,2025-02-08,10:00,139,Post-meal,2hr post-breakfast,Within range
+87,P001,2025-02-09,07:30,88,Fasting,Pre-breakfast,Normal fasting
+88,P001,2025-02-09,10:00,133,Post-meal,2hr post-breakfast,Weekend
+89,P001,2025-02-10,07:30,97,Fasting,Pre-breakfast,Normal fasting
+90,P001,2025-02-10,10:00,144,Post-meal,2hr post-breakfast,Weekend
+91,P001,2025-02-11,07:30,92,Fasting,Pre-breakfast,Normal fasting
+92,P001,2025-02-11,10:00,138,Post-meal,2hr post-breakfast,Within range
+93,P001,2025-02-12,07:30,94,Fasting,Pre-breakfast,Normal fasting
+94,P001,2025-02-12,10:00,140,Post-meal,2hr post-breakfast,Within range
+95,P001,2025-02-13,07:30,96,Fasting,Pre-breakfast,Normal fasting
+96,P001,2025-02-13,10:00,143,Post-meal,2hr post-breakfast,Within range
+97,P001,2025-02-14,07:30,90,Fasting,Pre-breakfast,Normal fasting
+98,P001,2025-02-14,10:00,136,Post-meal,2hr post-breakfast,Valentine's Day dinner
+99,P001,2025-02-15,07:30,93,Fasting,Pre-breakfast,Normal fasting
+100,P001,2025-02-15,10:00,139,Post-meal,2hr post-breakfast,Within range
+101,P001,2025-02-16,07:30,91,Fasting,Pre-breakfast,Normal fasting
+102,P001,2025-02-16,10:00,137,Post-meal,2hr post-breakfast,Within range
+103,P001,2025-02-17,07:30,95,Fasting,Pre-breakfast,Normal fasting
+104,P001,2025-02-17,10:00,141,Post-meal,2hr post-breakfast,Within range
+105,P001,2025-02-18,07:30,89,Fasting,Pre-breakfast,Normal fasting
+106,P001,2025-02-18,10:00,135,Post-meal,2hr post-breakfast,Within range
+107,P001,2025-02-19,07:30,94,Fasting,Pre-breakfast,Normal fasting
+108,P001,2025-02-19,10:00,140,Post-meal,2hr post-breakfast,Within range
+109,P001,2025-02-20,07:30,92,Fasting,Pre-breakfast,Normal fasting
+110,P001,2025-02-20,10:00,138,Post-meal,2hr post-breakfast,Within range
+111,P001,2025-02-21,07:30,96,Fasting,Pre-breakfast,Normal fasting
+112,P001,2025-02-21,10:00,142,Post-meal,2hr post-breakfast,Within range
+113,P001,2025-02-22,07:30,89,Fasting,Pre-breakfast,Normal fasting
+114,P001,2025-02-22,10:00,134,Post-meal,2hr post-breakfast,Within range
+115,P001,2025-02-23,07:30,93,Fasting,Pre-breakfast,Normal fasting
+116,P001,2025-02-23,10:00,139,Post-meal,2hr post-breakfast,Within range
+117,P001,2025-02-24,07:30,97,Fasting,Pre-breakfast,Normal fasting
+118,P001,2025-02-24,10:00,145,Post-meal,2hr post-breakfast,Within range
+119,P001,2025-02-25,07:30,90,Fasting,Pre-breakfast,Normal fasting
+120,P001,2025-02-25,10:00,136,Post-meal,2hr post-breakfast,Within range
+121,P001,2025-02-26,07:30,94,Fasting,Pre-breakfast,Normal fasting
+122,P001,2025-02-26,10:00,140,Post-meal,2hr post-breakfast,Within range
+123,P001,2025-02-27,07:30,91,Fasting,Pre-breakfast,Normal fasting
+124,P001,2025-02-27,10:00,137,Post-meal,2hr post-breakfast,Within range
+125,P001,2025-02-28,07:30,95,Fasting,Pre-breakfast,Normal fasting
+126,P001,2025-02-28,10:00,141,Post-meal,2hr post-breakfast,Within range
+127,P001,2025-03-01,07:30,88,Fasting,Pre-breakfast,Normal fasting
+128,P001,2025-03-01,10:00,133,Post-meal,2hr post-breakfast,Within range
+129,P001,2025-03-02,07:30,93,Fasting,Pre-breakfast,Normal fasting
+130,P001,2025-03-02,10:00,139,Post-meal,2hr post-breakfast,Within range
+131,P001,2025-03-03,07:30,96,Fasting,Pre-breakfast,Normal fasting
+132,P001,2025-03-03,10:00,143,Post-meal,2hr post-breakfast,Within range
+133,P001,2025-03-04,07:30,90,Fasting,Pre-breakfast,Normal fasting
+134,P001,2025-03-04,10:00,136,Post-meal,2hr post-breakfast,Within range
+135,P001,2025-03-05,07:30,94,Fasting,Pre-breakfast,Normal fasting
+136,P001,2025-03-05,10:00,140,Post-meal,2hr post-breakfast,Within range
+137,P001,2025-03-06,07:30,91,Fasting,Pre-breakfast,Normal fasting
+138,P001,2025-03-06,10:00,137,Post-meal,2hr post-breakfast,Within range
+139,P001,2025-03-07,07:30,95,Fasting,Pre-breakfast,Normal fasting
+140,P001,2025-03-07,10:00,141,Post-meal,2hr post-breakfast,Within range
+141,P001,2025-03-08,07:30,89,Fasting,Pre-breakfast,Normal fasting
+142,P001,2025-03-08,10:00,135,Post-meal,2hr post-breakfast,Weekend
+143,P001,2025-03-09,07:30,93,Fasting,Pre-breakfast,Normal fasting
+144,P001,2025-03-09,10:00,139,Post-meal,2hr post-breakfast,Weekend
+145,P001,2025-03-10,07:30,92,Fasting,Pre-breakfast,Normal fasting
+146,P001,2025-03-10,10:00,138,Post-meal,2hr post-breakfast,Within range
+147,P001,2025-03-11,07:30,96,Fasting,Pre-breakfast,Normal fasting
+148,P001,2025-03-11,10:00,142,Post-meal,2hr post-breakfast,Within range
+149,P001,2025-03-12,07:30,89,Fasting,Pre-breakfast,Normal fasting
+150,P001,2025-03-12,10:00,134,Post-meal,2hr post-breakfast,Within range
+151,P001,2025-03-13,07:30,94,Fasting,Pre-breakfast,Normal fasting
+152,P001,2025-03-13,10:00,140,Post-meal,2hr post-breakfast,Within range
+153,P001,2025-03-14,07:30,91,Fasting,Pre-breakfast,Normal fasting
+154,P001,2025-03-14,10:00,137,Post-meal,2hr post-breakfast,Within range
+155,P001,2025-03-15,07:30,95,Fasting,Pre-breakfast,Normal fasting
+156,P001,2025-03-15,10:00,141,Post-meal,2hr post-breakfast,Within range
+157,P001,2025-03-16,07:30,90,Fasting,Pre-breakfast,Normal fasting
+158,P001,2025-03-16,10:00,136,Post-meal,2hr post-breakfast,Within range
+159,P001,2025-03-17,07:30,88,Fasting,Pre-breakfast,Normal fasting
+160,P001,2025-03-17,10:00,132,Post-meal,2hr post-breakfast,St. Patrick's Day
+161,P001,2025-03-18,07:30,93,Fasting,Pre-breakfast,Normal fasting
+162,P001,2025-03-18,10:00,139,Post-meal,2hr post-breakfast,Within range
+163,P001,2025-03-19,07:30,96,Fasting,Pre-breakfast,Normal fasting
+164,P001,2025-03-19,10:00,143,Post-meal,2hr post-breakfast,Within range
+165,P001,2025-03-20,07:30,91,Fasting,Pre-breakfast,Normal fasting
+166,P001,2025-03-20,10:00,137,Post-meal,2hr post-breakfast,Within range
+167,P001,2025-03-21,07:30,94,Fasting,Pre-breakfast,Normal fasting
+168,P001,2025-03-21,10:00,140,Post-meal,2hr post-breakfast,Within range
+169,P001,2025-03-22,07:30,92,Fasting,Pre-breakfast,Normal fasting
+170,P001,2025-03-22,10:00,138,Post-meal,2hr post-breakfast,Weekend
+171,P001,2025-03-23,07:30,95,Fasting,Pre-breakfast,Normal fasting
+172,P001,2025-03-23,10:00,141,Post-meal,2hr post-breakfast,Weekend
+173,P001,2025-03-24,07:30,89,Fasting,Pre-breakfast,Normal fasting
+174,P001,2025-03-24,10:00,135,Post-meal,2hr post-breakfast,Within range
+175,P001,2025-03-25,07:30,93,Fasting,Pre-breakfast,Normal fasting
+176,P001,2025-03-25,10:00,139,Post-meal,2hr post-breakfast,Within range
+177,P001,2025-03-26,07:30,97,Fasting,Pre-breakfast,Normal fasting
+178,P001,2025-03-26,10:00,144,Post-meal,2hr post-breakfast,Within range
+179,P001,2025-03-27,07:30,90,Fasting,Pre-breakfast,Normal fasting
+180,P001,2025-03-27,10:00,136,Post-meal,2hr post-breakfast,Within range
+181,P001,2025-03-28,07:30,94,Fasting,Pre-breakfast,Normal fasting
+182,P001,2025-03-28,10:00,140,Post-meal,2hr post-breakfast,Within range
+183,P001,2025-03-29,07:30,91,Fasting,Pre-breakfast,Normal fasting
+184,P001,2025-03-29,10:00,137,Post-meal,2hr post-breakfast,Within range
+185,P001,2025-03-30,07:30,95,Fasting,Pre-breakfast,Normal fasting
+186,P001,2025-03-30,10:00,141,Post-meal,2hr post-breakfast,Within range
+187,P001,2025-03-31,07:30,89,Fasting,Pre-breakfast,Normal fasting
+188,P001,2025-03-31,10:00,135,Post-meal,2hr post-breakfast,Within range

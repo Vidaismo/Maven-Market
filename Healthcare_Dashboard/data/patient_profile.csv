@@ -1,0 +1,2 @@
+patient_id,first_name,last_name,date_of_birth,age,gender,blood_type,height_inches,primary_physician,physician_contact,emergency_contact,allergies,chronic_conditions,insurance_provider,insurance_id,monitoring_start_date
+P001,John,Doe,1975-03-15,50,Male,A+,70,Dr. Sarah Smith,555-0101,Jane Doe (Wife) 555-0102,Penicillin,Hypertension; Type 2 Diabetes; High Cholesterol,BlueCross BlueShield,BCB-123456789,2025-01-01

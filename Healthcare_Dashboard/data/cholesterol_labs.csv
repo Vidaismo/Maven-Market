@@ -1,0 +1,4 @@
+record_id,patient_id,date,total_cholesterol,ldl_cholesterol,hdl_cholesterol,triglycerides,non_hdl_cholesterol,ldl_hdl_ratio,total_hdl_ratio,lab_location,ordered_by,notes
+1,P001,2025-01-10,195,118,52,125,143,2.27,3.75,City Medical Lab,Dr. Smith,Baseline lipid panel
+2,P001,2025-04-10,188,112,54,110,134,2.07,3.48,City Medical Lab,Dr. Smith,Q2 follow-up - improved
+3,P001,2025-07-10,182,106,56,100,126,1.89,3.25,City Medical Lab,Dr. Smith,Q3 follow-up - continued improvement

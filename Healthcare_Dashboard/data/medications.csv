@@ -1,0 +1,73 @@
+record_id,patient_id,date,medication_name,dosage_mg,frequency,time_taken,taken,refill_needed,notes
+1,P001,2025-01-01,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+2,P001,2025-01-01,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+3,P001,2025-01-01,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+4,P001,2025-01-01,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+5,P001,2025-01-02,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+6,P001,2025-01-02,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+7,P001,2025-01-02,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+8,P001,2025-01-02,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+9,P001,2025-01-03,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+10,P001,2025-01-03,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+11,P001,2025-01-03,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+12,P001,2025-01-03,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+13,P001,2025-01-04,Lisinopril,10,Once daily,08:30,Yes,No,Slightly late
+14,P001,2025-01-04,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+15,P001,2025-01-04,Metformin,500,Twice daily,08:30,Yes,No,Slightly late
+16,P001,2025-01-04,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+17,P001,2025-01-05,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+18,P001,2025-01-05,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+19,P001,2025-01-05,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+20,P001,2025-01-05,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+21,P001,2025-01-06,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+22,P001,2025-01-06,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+23,P001,2025-01-06,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+24,P001,2025-01-06,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+25,P001,2025-01-07,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+26,P001,2025-01-07,Atorvastatin,20,Once daily,21:00,No,No,Forgot evening dose
+27,P001,2025-01-07,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+28,P001,2025-01-07,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+29,P001,2025-01-08,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+30,P001,2025-01-08,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+31,P001,2025-01-08,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+32,P001,2025-01-08,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+33,P001,2025-01-09,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+34,P001,2025-01-09,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+35,P001,2025-01-09,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+36,P001,2025-01-09,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+37,P001,2025-01-10,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+38,P001,2025-01-10,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+39,P001,2025-01-10,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+40,P001,2025-01-10,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+41,P001,2025-01-15,Lisinopril,10,Once daily,08:00,Yes,Yes,Need refill soon
+42,P001,2025-01-15,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+43,P001,2025-01-15,Metformin,500,Twice daily,08:00,Yes,Yes,Need refill soon
+44,P001,2025-01-15,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+45,P001,2025-02-01,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+46,P001,2025-02-01,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+47,P001,2025-02-01,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+48,P001,2025-02-01,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+49,P001,2025-02-14,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+50,P001,2025-02-14,Atorvastatin,20,Once daily,21:00,No,No,Late night out
+51,P001,2025-02-14,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+52,P001,2025-02-14,Metformin,500,Twice daily,20:00,No,No,Dinner out
+53,P001,2025-03-01,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+54,P001,2025-03-01,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+55,P001,2025-03-01,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+56,P001,2025-03-01,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+57,P001,2025-04-01,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+58,P001,2025-04-01,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+59,P001,2025-04-01,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+60,P001,2025-04-01,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+61,P001,2025-05-01,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+62,P001,2025-05-01,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+63,P001,2025-05-01,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+64,P001,2025-05-01,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+65,P001,2025-06-01,Lisinopril,10,Once daily,08:00,Yes,No,Morning dose
+66,P001,2025-06-01,Atorvastatin,20,Once daily,21:00,Yes,No,Evening dose
+67,P001,2025-06-01,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+68,P001,2025-06-01,Metformin,500,Twice daily,20:00,Yes,No,Evening dose
+69,P001,2025-06-28,Lisinopril,10,Once daily,08:00,Yes,No,Today dose
+70,P001,2025-06-28,Atorvastatin,20,Once daily,21:00,No,No,Pending evening dose
+71,P001,2025-06-28,Metformin,500,Twice daily,08:00,Yes,No,Morning dose
+72,P001,2025-06-28,Metformin,500,Twice daily,20:00,No,No,Pending evening dose

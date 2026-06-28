@@ -1,0 +1,20 @@
+target_id,patient_id,parameter,target_min,target_max,unit,critical_low,critical_high,source
+1,P001,Systolic BP,90,120,mmHg,80,160,AHA Guidelines
+2,P001,Diastolic BP,60,80,mmHg,50,100,AHA Guidelines
+3,P001,Heart Rate,60,100,bpm,40,120,AHA Guidelines
+4,P001,SpO2,95,100,percent,90,100,WHO Guidelines
+5,P001,Body Temperature,97.8,99.1,°F,95.0,103.0,CDC Guidelines
+6,P001,Fasting Glucose,70,99,mg/dL,54,126,ADA Guidelines
+7,P001,Post-meal Glucose,70,139,mg/dL,54,200,ADA Guidelines
+8,P001,Total Cholesterol,0,200,mg/dL,0,240,ACC/AHA Guidelines
+9,P001,LDL Cholesterol,0,100,mg/dL,0,130,ACC/AHA Guidelines
+10,P001,HDL Cholesterol,40,100,mg/dL,35,100,ACC/AHA Guidelines
+11,P001,Triglycerides,0,150,mg/dL,0,200,ACC/AHA Guidelines
+12,P001,BMI,18.5,24.9,kg/m²,16.0,30.0,WHO Guidelines
+13,P001,Daily Steps,8000,15000,steps,0,0,WHO Guidelines
+14,P001,Sleep Duration,7,9,hours,5,11,NSF Guidelines
+15,P001,Sleep Quality Score,70,100,score,50,100,PSQI Scale
+16,P001,Active Minutes,30,120,minutes,0,0,WHO Guidelines
+17,P001,Weight,160,175,lbs,130,220,Doctor Target
+18,P001,Body Fat Percent,10,20,percent,5,30,ACSM Guidelines
+19,P001,Respiratory Rate,12,20,breaths/min,8,25,Normal Range
